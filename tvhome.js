@@ -17,17 +17,17 @@
         if (e.type !== 'onlong' || !e.menu || !window.AndroidJS || !AndroidJS.openTorrentLink) return;
         var enabled = Lampa.Controller.enabled().name;
         function entry(title, path) {
-            e.menu.push({title: title, onSelect: function () {
+            e.menu.unshift({title: title, onSelect: function () {
                 Lampa.Controller.toggle(enabled);
                 AndroidJS.openTorrentLink('tvhome://' + path, '{}');
             }});
         }
+        entry('Загрузки', 'downloads');
         var hash = hashOf(e.element || {});
         if (hash) entry('Скачать на телевизор', 'download/' + hash);
-        else e.menu.push({title: 'Скачать на телевизор · нет magnet-ссылки', onSelect: function () {
+        else e.menu.unshift({title: 'Скачать на телевизор · нет magnet-ссылки', onSelect: function () {
             Lampa.Controller.toggle(enabled);
             Lampa.Noty.show('Выберите раздачу с magnet-ссылкой');
         }});
-        entry('Загрузки', 'downloads');
     });
 })();
